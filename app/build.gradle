@@ -1,0 +1,8 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'sk.teswear.ble'
+ compileSdk 35
+ defaultConfig { applicationId 'sk.teswear.ble'; minSdk 30; targetSdk 35; versionCode 4; versionName '0.4.0-session-test' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation files('libs/bridge.aar') }
