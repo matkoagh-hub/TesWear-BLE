@@ -30,7 +30,7 @@ public final class MainActivity extends Activity {
   vinField=new EditText(this);vinField.setSingleLine(true);vinField.setTextSize(13);vinField.setHint("VIN (17 znakov)");vinField.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);vinField.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(17)});vinField.setText(getPreferences(0).getString("vin",""));root.addView(vinField,new LinearLayout.LayoutParams(-1,-2));
   passive=new Switch(this);passive.setText("Phone Key – test");passive.setTextSize(15);passive.setTextColor(Color.WHITE);root.addView(passive,new LinearLayout.LayoutParams(-1,-2));
   passiveState=new TextView(this);passiveState.setGravity(Gravity.CENTER);passiveState.setTextSize(11);passiveState.setTextColor(Color.LTGRAY);root.addView(passiveState,new LinearLayout.LayoutParams(-1,-2));
-  passive.setOnCheckedChangeListener((b,on)->{if(!syncing){if(on)enablePassive();else PassiveService.disable(this);syncPassive();}});syncPassive();
+  passive.setOnCheckedChangeListener((button,on)->{if(!syncing){if(on)enablePassive();else PassiveService.disable(this);syncPassive();}});syncPassive();
   add(root,"Pridať kľúč","pair",true);add(root,"Overiť kľúč","verify",false);
   row(root,"Odomknúť","unlock","Zamknúť","lock");add(root,"Povoliť jazdu","drive",true);row(root,"Frunk","frunk","Kufor","trunk");add(root,"Nabíjací port","charge",true);add(root,"Zobudiť auto","wake",false);
   TextView info=new TextView(this);info.setText("Vozidlo musí schváliť nový kľúč kartou. Pri testovaní maj originálnu kartu pri sebe.");info.setTextSize(11);info.setTextColor(Color.LTGRAY);info.setGravity(Gravity.CENTER);root.addView(info);setContentView(scroll);
